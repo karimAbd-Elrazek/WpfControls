@@ -1,0 +1,58 @@
+<UserControl x:Class="WpfThemes.Demo.Pages.PopupBoxDemo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:WpfThemes.Controls;assembly=WpfThemes">
+    <StackPanel >
+        <TextBlock Text="PopupBox" Style="{StaticResource Demo.Title}" />
+        <TextBlock Style="{StaticResource Demo.Intro}">
+            A toggle button that opens a floating panel anchored beneath it. Two content slots:
+            <Run Style="{StaticResource Demo.Code}">ToggleContent</Run> (the always-visible trigger) and
+            <Run Style="{StaticResource Demo.Code}">PopupContent</Run> (revealed when open). Good for action menus, picker drawers, or
+            split-button-style controls. The trigger area is wrapped in the popup's internal ToggleButton, so
+            <Run FontWeight="SemiBold">ToggleContent must be non-interactive</Run> — a TextBlock, Path, or Icon — otherwise the inner
+            element swallows the click. If you set nothing, a built-in three-dot icon is used.
+        </TextBlock>
+
+        <TextBlock Text="KEY POINTS" Style="{StaticResource Demo.SectionLabel}" />
+        <StackPanel Margin="8,0,0,12">
+            <TextBlock Style="{StaticResource Demo.Bullet}">• <Run Style="{StaticResource Demo.Code}">ToggleContent</Run> must be non-interactive (TextBlock / Path / Icon — never a Button).</TextBlock>
+            <TextBlock Style="{StaticResource Demo.Bullet}">• <Run Style="{StaticResource Demo.Code}">StaysOpen="False"</Run> dismisses on outside click.</TextBlock>
+            <TextBlock Style="{StaticResource Demo.Bullet}">• Trigger style: <Run Style="{StaticResource Demo.Code}">PopupMode</Run> = Click / MouseOver / MouseOverEager.</TextBlock>
+            <TextBlock Style="{StaticResource Demo.Bullet}">• Placement: <Run Style="{StaticResource Demo.Code}">PlacementMode</Run> (PopupBoxPlacementMode) + <Run Style="{StaticResource Demo.Code}">UnfurlOrientation</Run> Horizontal / Vertical.</TextBlock>
+            <TextBlock Style="{StaticResource Demo.Bullet}">• Events: <Run Style="{StaticResource Demo.Code}">Opened</Run>, <Run Style="{StaticResource Demo.Code}">Closed</Run>, <Run Style="{StaticResource Demo.Code}">ToggleCheckedContentClick</Run>.</TextBlock>
+            <TextBlock Style="{StaticResource Demo.Bullet}">• Variant style: <Run Style="{StaticResource Demo.Code}">MultiFloatingActionPopupBox</Run> (FAB-style speed dial).</TextBlock>
+        </StackPanel>
+
+        <StackPanel Orientation="Horizontal" Margin="20">
+            <!-- Default ToggleContent: built-in 3-dot icon supplied by the PopupBox style. -->
+            <controls:PopupBox StaysOpen="False" Margin="0,0,24,0">
+                <controls:PopupBox.PopupContent>
+                    <StackPanel MinWidth="180">
+                        <Button Content="Item 1" Style="{StaticResource FlatButton}" HorizontalContentAlignment="Left" Padding="14,8" />
+                        <Button Content="Item 2" Style="{StaticResource FlatButton}" HorizontalContentAlignment="Left" Padding="14,8" />
+                        <Button Content="Item 3" Style="{StaticResource FlatButton}" HorizontalContentAlignment="Left" Padding="14,8" />
+                        <Separator />
+                        <Button Content="More…" Style="{StaticResource FlatButton}" HorizontalContentAlignment="Left" Padding="14,8" />
+                    </StackPanel>
+                </controls:PopupBox.PopupContent>
+            </controls:PopupBox>
+
+            <!-- Custom ToggleContent: must be NON-interactive (no Button/ToggleButton) — it's hosted inside
+                 the PopupBox's internal ToggleButton, and an interactive child would swallow the click. -->
+            <controls:PopupBox StaysOpen="False">
+                <controls:PopupBox.ToggleContent>
+                    <TextBlock Text="≡ Menu" Padding="14,6" FontWeight="SemiBold" />
+                </controls:PopupBox.ToggleContent>
+                <controls:PopupBox.PopupContent>
+                    <StackPanel MinWidth="180">
+                        <Button Content="Item 1" Style="{StaticResource FlatButton}" HorizontalContentAlignment="Left" Padding="14,8" />
+                        <Button Content="Item 2" Style="{StaticResource FlatButton}" HorizontalContentAlignment="Left" Padding="14,8" />
+                        <Button Content="Item 3" Style="{StaticResource FlatButton}" HorizontalContentAlignment="Left" Padding="14,8" />
+                        <Separator />
+                        <Button Content="More…" Style="{StaticResource FlatButton}" HorizontalContentAlignment="Left" Padding="14,8" />
+                    </StackPanel>
+                </controls:PopupBox.PopupContent>
+            </controls:PopupBox>
+        </StackPanel>
+    </StackPanel>
+</UserControl>

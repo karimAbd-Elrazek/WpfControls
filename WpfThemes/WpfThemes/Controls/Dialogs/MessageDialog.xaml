@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dialogs:BaseDialog x:Class="WpfThemes.Controls.Dialogs.MessageDialog" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:dialogs="clr-namespace:WpfThemes.Controls.Dialogs" xmlns:controls="clr-namespace:WpfThemes.Controls" xmlns:converters="clr-namespace:WpfThemes.Converters">
+  <UIElement.CommandBindings>
+    <CommandBinding Command="Copy" Executed="OnKeyCopyExecuted" />
+  </UIElement.CommandBindings>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <ScrollViewer Name="PART_MessageScrollViewer" Focusable="False" Margin="0 0 0 15" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" FocusVisualStyle="{x:Null}">
+      <TextBlock Name="PART_MessageTextBlock" Margin="0 5 0 0" TextWrapping="Wrap" FontSize="{Binding DialogMessageFontSize, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" Foreground="{Binding Foreground, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" Text="{Binding Message, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" />
+    </ScrollViewer>
+    <WrapPanel Grid.Row="1" HorizontalAlignment="Right" Orientation="Horizontal">
+      <Button Name="PART_AffirmativeButton" Style="{DynamicResource FlatButton}" MinWidth="80" Margin="0 0 5 0" Content="{Binding AffirmativeButtonText, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" />
+      <Button Name="PART_NegativeButton" Style="{DynamicResource FlatButton}" MinWidth="80" Margin="5 0 5 0" Content="{Binding NegativeButtonText, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" />
+    </WrapPanel>
+    <WrapPanel Grid.Row="2" HorizontalAlignment="Right" Orientation="Horizontal">
+      <Button Name="PART_FirstAuxiliaryButton" Style="{DynamicResource FlatButton}" MinWidth="80" Margin="0 0 5 0" Visibility="Collapsed" Content="{Binding FirstAuxiliaryButtonText, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" />
+      <Button Name="PART_SecondAuxiliaryButton" Style="{DynamicResource FlatButton}" MinWidth="80" Margin="5 0 5 0" Visibility="Collapsed" Content="{Binding SecondAuxiliaryButtonText, UpdateSourceTrigger=PropertyChanged, RelativeSource={RelativeSource AncestorType=dialogs:MessageDialog, Mode=FindAncestor}}" />
+    </WrapPanel>
+  </Grid>
+</dialogs:BaseDialog>

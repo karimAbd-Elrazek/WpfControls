@@ -1,0 +1,64 @@
+<UserControl x:Class="WpfThemes.Demo.Pages.ButtonsDemo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Buttons" Style="{StaticResource Demo.Title}" />
+            <TextBlock Style="{StaticResource Demo.Intro}">
+                The default <Run FontWeight="SemiBold">Button</Run> style is themed automatically — every <Run Style="{StaticResource Demo.Code}">&lt;Button/&gt;</Run>
+                in the visual tree picks up the accent style without any extra markup. The lib also ships named style keys
+                you can opt into via <Run Style="{StaticResource Demo.Code}">Style="{}{StaticResource …}"</Run> for visual variants
+                (accent, flat, transparent, round, tool). RepeatButton and ToggleButton inherit the same theme.
+            </TextBlock>
+
+            <TextBlock Text="KEY POINTS" Style="{StaticResource Demo.SectionLabel}" />
+            <StackPanel Margin="8,0,0,12">
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Default <Run Style="{StaticResource Demo.Code}">&lt;Button/&gt;</Run> uses the accent style — no x:Key needed.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Named variants: <Run Style="{StaticResource Demo.Code}">AccentButton</Run>, <Run Style="{StaticResource Demo.Code}">AccentRoundButton</Run>, <Run Style="{StaticResource Demo.Code}">AccentRoundLargeButton</Run>, <Run Style="{StaticResource Demo.Code}">FlatButton</Run>, <Run Style="{StaticResource Demo.Code}">TransparentAccentButton</Run>, <Run Style="{StaticResource Demo.Code}">TransparentRoundButton</Run>, <Run Style="{StaticResource Demo.Code}">FlatButtonForIcon</Run>, <Run Style="{StaticResource Demo.Code}">ToolButton</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Brushes follow the active theme: <Run Style="{StaticResource Demo.Code}">ButtonAccentBackgroundBrush</Run>, <Run Style="{StaticResource Demo.Code}">ButtonAccentForegroundBrush</Run>, <Run Style="{StaticResource Demo.Code}">ButtonHoverBackgroundBrush</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Hover animation tunable via <Run Style="{StaticResource Demo.Code}">helpers:ButtonAssist.AnimateMouseOver</Run> / <Run Style="{StaticResource Demo.Code}">AnimateMouseDuration</Run>.</TextBlock>
+            </StackPanel>
+
+            <GroupBox Header="Default vs Accent">
+                <WrapPanel>
+                    <Button Content="Default" Margin="4" Padding="14,6" />
+                    <Button Content="Accent" Style="{StaticResource AccentButton}" Margin="4" Padding="14,6" />
+                    <Button Content="Disabled" Margin="4" Padding="14,6" IsEnabled="False" />
+                </WrapPanel>
+            </GroupBox>
+
+            <GroupBox Header="Round buttons" Margin="0,8,0,0">
+                <WrapPanel>
+                    <Button Content="OK" Style="{StaticResource AccentRoundButton}" Margin="4" />
+                    <Button Content="Large" Style="{StaticResource AccentRoundLargeButton}" Margin="4" />
+                </WrapPanel>
+            </GroupBox>
+
+            <GroupBox Header="Transparent &amp; Hyperlink" Margin="0,8,0,0">
+                <StackPanel>
+                    <WrapPanel>
+                        <Button Content="Flat" Style="{StaticResource FlatButton}" Margin="4" Padding="14,6" />
+                        <Button Content="Transparent Accent" Style="{StaticResource TransparentAccentButton}" Margin="4" Padding="14,6" />
+                        <Button Content="Transparent Round" Style="{StaticResource TransparentRoundButton}" Margin="4" />
+                    </WrapPanel>
+                    <TextBlock Margin="4">
+                        <Hyperlink NavigateUri="https://example.com">Hyperlink style</Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="ToggleButton" Margin="0,8,0,0">
+                <WrapPanel>
+                    <ToggleButton Content="Toggle me" Margin="4" Padding="14,6" />
+                    <ToggleButton Content="On" IsChecked="True" Margin="4" Padding="14,6" />
+                </WrapPanel>
+            </GroupBox>
+
+            <GroupBox Header="RepeatButton" Margin="0,8,0,0">
+                <WrapPanel>
+                    <RepeatButton Content="Hold to repeat" Margin="4" Padding="14,6" />
+                </WrapPanel>
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

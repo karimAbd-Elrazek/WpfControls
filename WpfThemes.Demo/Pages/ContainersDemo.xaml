@@ -1,0 +1,60 @@
+<UserControl x:Class="WpfThemes.Demo.Pages.ContainersDemo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:WpfThemes.Controls;assembly=WpfThemes">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Tabs &amp; Containers" Style="{StaticResource Demo.Title}" />
+            <TextBlock Style="{StaticResource Demo.Intro}">
+                Layout/grouping primitives: themed <Run FontWeight="SemiBold">TabControl</Run>, <Run FontWeight="SemiBold">Expander</Run>,
+                <Run FontWeight="SemiBold">GroupBox</Run>, and the library's own elevation surface <Run FontWeight="SemiBold">Card</Run>.
+                The TabControl underlines the selected tab in the accent color. Card adds a drop shadow whose depth
+                is selectable via the <Run Style="{StaticResource Demo.Code}">controls:ShadowAssist.ShadowDepth</Run> attached property
+                (Depth0…Depth5).
+            </TextBlock>
+
+            <TextBlock Text="KEY POINTS" Style="{StaticResource Demo.SectionLabel}" />
+            <StackPanel Margin="8,0,0,12">
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Tabs: <Run Style="{StaticResource Demo.Code}">controls:TabControlAssist.UnderlinedSelectedTab</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Expander: <Run Style="{StaticResource Demo.Code}">controls:ExpanderAssist.HeaderForeground</Run>; corner radius via <Run Style="{StaticResource Demo.Code}">ExpanderCornerRadius</Run> resource.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• GroupBox: <Run Style="{StaticResource Demo.Code}">controls:GroupBoxAssist.HeaderPadding</Run>; corner radius via <Run Style="{StaticResource Demo.Code}">GroupBoxCornerRadius</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Card: <Run Style="{StaticResource Demo.Code}">controls:ShadowAssist.ShadowDepth="Depth0..5"</Run>; corner radius via <Run Style="{StaticResource Demo.Code}">CardCornerRadius</Run>.</TextBlock>
+            </StackPanel>
+
+            <GroupBox Header="TabControl">
+                <TabControl Height="180">
+                    <TabItem Header="Tab one"><TextBlock Margin="8" Text="Content of tab one." /></TabItem>
+                    <TabItem Header="Tab two"><TextBlock Margin="8" Text="Content of tab two." /></TabItem>
+                    <TabItem Header="Tab three"><TextBlock Margin="8" Text="Content of tab three." /></TabItem>
+                </TabControl>
+            </GroupBox>
+
+            <GroupBox Header="Expander" Margin="0,8,0,0">
+                <StackPanel>
+                    <Expander Header="Expand me" IsExpanded="True" Margin="4">
+                        <TextBlock Text="Hidden content goes here." Margin="8" />
+                    </Expander>
+                    <Expander Header="Collapsed by default" Margin="4">
+                        <TextBlock Text="More content." Margin="8" />
+                    </Expander>
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="GroupBox (nested)" Margin="0,8,0,0">
+                <GroupBox Header="Inner">
+                    <TextBlock Text="Inner content" Margin="8" />
+                </GroupBox>
+            </GroupBox>
+
+            <GroupBox Header="Card" Margin="0,8,0,0">
+                <controls:Card Padding="16" Margin="4" Width="320" HorizontalAlignment="Left">
+                    <StackPanel>
+                        <TextBlock Text="Card title" FontSize="16" FontWeight="SemiBold" />
+                        <TextBlock Text="Cards add depth via the Card control with elevation shadows."
+                                   TextWrapping="Wrap" Opacity="0.7" Margin="0,4,0,0" />
+                    </StackPanel>
+                </controls:Card>
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

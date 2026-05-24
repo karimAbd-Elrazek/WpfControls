@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:treeList="clr-namespace:WpfThemes.Controls.TreeList">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Colors.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Icons.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.TextBlock.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.Hyperlink.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.RichTextBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.Buttons.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.Menu.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.TextBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.FormsTextBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.Expander.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.CheckBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.GroupBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.Shadows.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.DataGrid.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.DataGrid.ComboBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.ListBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.ListView.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.TreeList.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.ProgressBar.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.PasswordBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.RadioButton.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.Slider.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.ToggleButton.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.ToolTip.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.TreeView.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.ComboBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.GridSplitter.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.ValidationErrorTemplate.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.Flipper.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.TabControl.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.ScrollBar.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Themes/Dialogs/BaseDialog.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/ColorPicker/Themes/Generic.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <Style x:Key="{x:Type DataGrid}" TargetType="{x:Type DataGrid}" BasedOn="{StaticResource DataGrid}" />
+  <Style x:Key="{x:Type DataGridCell}" TargetType="{x:Type DataGridCell}" BasedOn="{StaticResource DataGridCell}" />
+  <Style x:Key="{x:Type DataGridColumnHeader}" TargetType="{x:Type DataGridColumnHeader}" BasedOn="{StaticResource DataGridColumnHeader}" />
+  <Style x:Key="{x:Type DataGridRow}" TargetType="{x:Type DataGridRow}" BasedOn="{StaticResource DataGridRow}" />
+  <Style x:Key="{x:Type DataGridRowHeader}" TargetType="{x:Type DataGridRowHeader}" BasedOn="{StaticResource DataGridRowHeader}" />
+  <Style x:Key="{x:Type CheckBox}" TargetType="{x:Type CheckBox}" BasedOn="{StaticResource CheckBox}" />
+  <Style x:Key="{x:Type Expander}" TargetType="{x:Type Expander}" BasedOn="{StaticResource Expander}" />
+  <Style x:Key="{x:Type Button}" TargetType="{x:Type Button}" BasedOn="{StaticResource AccentButton}" />
+  <Style x:Key="{x:Type GroupBox}" TargetType="{x:Type GroupBox}" BasedOn="{StaticResource GroupBox}" />
+  <Style x:Key="{x:Type ToggleButton}" TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource SwitchToggleButton}" />
+  <Style x:Key="{x:Type ListBox}" TargetType="{x:Type ListBox}" BasedOn="{StaticResource ListBox}" />
+  <Style x:Key="{x:Type Hyperlink}" TargetType="{x:Type Hyperlink}" BasedOn="{StaticResource Styles.Hyperlink}" />
+  <Style x:Key="{x:Type ListBoxItem}" TargetType="{x:Type ListBoxItem}" BasedOn="{StaticResource ListBoxItem}" />
+  <Style x:Key="{x:Type ListView}" TargetType="{x:Type ListView}" BasedOn="{StaticResource ListView}" />
+  <Style x:Key="{x:Type treeList:TreeList}" TargetType="{x:Type treeList:TreeList}" BasedOn="{StaticResource TreeListView}" />
+  <Style x:Key="{x:Type ListViewItem}" TargetType="{x:Type ListViewItem}" BasedOn="{StaticResource ListBoxItem}" />
+  <Style x:Key="{x:Type ContextMenu}" TargetType="{x:Type ContextMenu}" BasedOn="{StaticResource ContextMenu}" />
+  <Style x:Key="{x:Type ComboBox}" TargetType="{x:Type ComboBox}" BasedOn="{StaticResource ComboBox}" />
+  <Style x:Key="{x:Type PasswordBox}" TargetType="{x:Type PasswordBox}" BasedOn="{StaticResource PasswordBox}" />
+  <Style x:Key="{x:Type ProgressBar}" TargetType="{x:Type ProgressBar}" BasedOn="{StaticResource LinearProgressBar}" />
+  <Style x:Key="{x:Type RadioButton}" TargetType="{x:Type RadioButton}" BasedOn="{StaticResource RadioButton}" />
+  <Style x:Key="{x:Type Slider}" TargetType="{x:Type Slider}" BasedOn="{StaticResource Slider}" />
+  <Style x:Key="{x:Type ScrollBar}" TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource ScrollBar}" />
+  <Style x:Key="{x:Type ScrollViewer}" TargetType="{x:Type ScrollViewer}" BasedOn="{StaticResource Styles.ScrollViewer}" />
+  <Style x:Key="{x:Type TextBox}" TargetType="{x:Type TextBox}" BasedOn="{StaticResource TextBox}" />
+  <Style x:Key="{x:Type RichTextBox}" TargetType="{x:Type RichTextBox}" BasedOn="{StaticResource RichTextBox}" />
+  <Style x:Key="{x:Type ToolTip}" TargetType="{x:Type ToolTip}" BasedOn="{StaticResource ToolTip}" />
+  <Style x:Key="{x:Type TreeView}" TargetType="{x:Type TreeView}" BasedOn="{StaticResource TreeView}" />
+  <Style x:Key="{x:Type TreeViewItem}" TargetType="{x:Type TreeViewItem}" BasedOn="{StaticResource TreeViewItem}" />
+  <Style x:Key="{x:Type Menu}" TargetType="{x:Type Menu}" BasedOn="{StaticResource Menu}" />
+  <Style x:Key="{x:Type MenuItem}" TargetType="{x:Type MenuItem}" BasedOn="{StaticResource MenuItem}" />
+  <Style x:Key="{x:Static MenuItem.SeparatorStyleKey}" TargetType="{x:Type Separator}" BasedOn="{StaticResource Separator}" />
+  <Style x:Key="{x:Type TabControl}" TargetType="{x:Type TabControl}" BasedOn="{StaticResource TabControl}" />
+  <Style x:Key="{x:Type TabItem}" TargetType="{x:Type TabItem}" BasedOn="{StaticResource TabItem}" />
+</ResourceDictionary>

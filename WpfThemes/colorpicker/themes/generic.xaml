@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="/WpfThemes;component/ColorPicker/Themes/Generic/Brushes.xaml" />
+    <ResourceDictionary Source="/WpfThemes;component/ColorPicker/Primitives/Themes/Generic/SelectorItem.xaml" />
+    <ResourceDictionary Source="/WpfThemes;component/ColorPicker/Controls/VerticalSlideThumbTemplate.xaml" />
+    <ResourceDictionary Source="/WpfThemes;component/ColorPicker/Controls/ColorSpectrumSlider.xaml" />
+    <ResourceDictionary Source="/WpfThemes;component/ColorPicker/Controls/ColorCanvas.xaml" />
+    <ResourceDictionary Source="/WpfThemes;component/ColorPicker/Controls/ColorPicker.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

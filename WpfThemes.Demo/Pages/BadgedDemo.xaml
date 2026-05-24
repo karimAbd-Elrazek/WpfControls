@@ -1,0 +1,51 @@
+<UserControl x:Class="WpfThemes.Demo.Pages.BadgedDemo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:WpfThemes.Controls;assembly=WpfThemes"
+             xmlns:czex="clr-namespace:ControlzEx;assembly=WpfThemes">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Badged" Style="{StaticResource Demo.Title}" />
+            <TextBlock Style="{StaticResource Demo.Intro}">
+                <Run FontWeight="SemiBold">controls:Badged</Run> wraps any UI element with a small overlay (the <Run Style="{StaticResource Demo.Code}">Badge</Run> object,
+                typically a count or short label). Inherits from <Run Style="{StaticResource Demo.Code}">ControlzEx.BadgedEx</Run> for the placement +
+                visibility logic; the WpfThemes style adds the theme palette. Useful for inbox counts, status indicators
+                or warning markers.
+            </TextBlock>
+
+            <TextBlock Text="KEY POINTS" Style="{StaticResource Demo.SectionLabel}" />
+            <StackPanel Margin="8,0,0,12">
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Badge can be any object: number, string, or arbitrary content (template via <Run Style="{StaticResource Demo.Code}">BadgeContentTemplate</Run>).</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Placement: <Run Style="{StaticResource Demo.Code}">czex:BadgedEx.BadgePlacementMode</Run> — TopLeft, Top, TopRight, Right, BottomRight, Bottom, BottomLeft, Left.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Colors: <Run Style="{StaticResource Demo.Code}">BadgeBackground</Run> / <Run Style="{StaticResource Demo.Code}">BadgeForeground</Run> (theme-aware).</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Visibility: read-only <Run Style="{StaticResource Demo.Code}">IsBadgeSet</Run> (true when Badge is non-null/non-empty). Event: <Run Style="{StaticResource Demo.Code}">BadgeChanged</Run>.</TextBlock>
+            </StackPanel>
+
+            <GroupBox Header="Numeric badges (placement variants)">
+                <WrapPanel>
+                    <controls:Badged Badge="3" czex:BadgedEx.BadgePlacementMode="TopRight" Margin="20">
+                        <Button Content="Inbox" Padding="14,6" />
+                    </controls:Badged>
+                    <controls:Badged Badge="12" czex:BadgedEx.BadgePlacementMode="TopLeft" Margin="20">
+                        <Button Content="Mail" Padding="14,6" />
+                    </controls:Badged>
+                    <controls:Badged Badge="99+" czex:BadgedEx.BadgePlacementMode="BottomRight" Margin="20">
+                        <Button Content="Alerts" Padding="14,6" />
+                    </controls:Badged>
+                    <controls:Badged Badge="!" czex:BadgedEx.BadgePlacementMode="BottomLeft" Margin="20">
+                        <Button Content="Warn" Padding="14,6" />
+                    </controls:Badged>
+                </WrapPanel>
+            </GroupBox>
+
+            <GroupBox Header="Update at runtime" Margin="0,8,0,0">
+                <StackPanel Orientation="Horizontal">
+                    <controls:Badged x:Name="Liver" Badge="0" Margin="20">
+                        <Button Content="Notifications" Padding="14,6" />
+                    </controls:Badged>
+                    <Button Content="Bump" Click="Bump_Click" Margin="20,0,0,0" Padding="14,6" />
+                </StackPanel>
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

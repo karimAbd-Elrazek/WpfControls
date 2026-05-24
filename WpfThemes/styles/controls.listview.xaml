@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:WpfThemes.Controls" xmlns:converters="clr-namespace:WpfThemes.Converters">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.Shadows.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/NumericValues.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Colors.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.ListBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Thumb.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <Style x:Key="{x:Static GridView.GridViewScrollViewerStyleKey}" TargetType="{x:Type ScrollViewer}">
+    <Setter Property="CanContentScroll" Value="True" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ScrollViewer}">
+          <Grid Background="{TemplateBinding Control.Background}">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <DockPanel Margin="{TemplateBinding Control.Padding}">
+              <ScrollViewer DockPanel.Dock="Top" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" controls:ScrollViewerAssist.SyncHorizontalOffset="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}">
+                <Border BorderBrush="{DynamicResource MidGrayBrush}" BorderThickness="0,0,0,1">
+                  <StackPanel Orientation="Horizontal">
+                    <GridViewHeaderRowPresenter Name="PART_GridViewHeaderRowPresenter" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" AllowsColumnReorder="{Binding Path=TemplatedParent.View.AllowsColumnReorder, RelativeSource={RelativeSource TemplatedParent}}" ColumnHeaderContainerStyle="{Binding Path=TemplatedParent.View.ColumnHeaderContainerStyle, RelativeSource={RelativeSource TemplatedParent}}" ColumnHeaderContextMenu="{Binding Path=TemplatedParent.View.ColumnHeaderContextMenu, RelativeSource={RelativeSource TemplatedParent}}" ColumnHeaderTemplate="{Binding Path=TemplatedParent.View.ColumnHeaderTemplate, RelativeSource={RelativeSource TemplatedParent}}" ColumnHeaderTemplateSelector="{Binding Path=TemplatedParent.View.ColumnHeaderTemplateSelector, RelativeSource={RelativeSource TemplatedParent}}" ColumnHeaderToolTip="{Binding Path=TemplatedParent.View.ColumnHeaderToolTip, RelativeSource={RelativeSource TemplatedParent}}" Columns="{Binding Path=TemplatedParent.View.Columns, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Rectangle Margin="{Binding Path=(controls:ListViewAssist.ListViewItemPadding), RelativeSource={RelativeSource Self}}" />
+                  </StackPanel>
+                </Border>
+              </ScrollViewer>
+              <ScrollContentPresenter Name="PART_ScrollContentPresenter" CanContentScroll="{TemplateBinding ScrollViewer.CanContentScroll}" CanHorizontallyScroll="False" CanVerticallyScroll="False" KeyboardNavigation.DirectionalNavigation="Local" />
+            </DockPanel>
+            <ScrollBar Name="PART_HorizontalScrollBar" Grid.Row="1" Maximum="{TemplateBinding ScrollViewer.ScrollableWidth}" Orientation="Horizontal" ViewportSize="{TemplateBinding ScrollViewer.ViewportWidth}" Visibility="{TemplateBinding ScrollViewer.ComputedHorizontalScrollBarVisibility}" Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+            <ScrollBar Name="PART_VerticalScrollBar" Grid.Column="1" Maximum="{TemplateBinding ScrollViewer.ScrollableHeight}" Orientation="Vertical" ViewportSize="{TemplateBinding ScrollViewer.ViewportHeight}" Visibility="{TemplateBinding ScrollViewer.ComputedVerticalScrollBarVisibility}" Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="{x:Type GridViewColumnHeader}" TargetType="{x:Type GridViewColumnHeader}">
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="TextBlock.FontWeight" Value="Medium" />
+    <Setter Property="FrameworkElement.OverridesDefaultStyle" Value="True" />
+    <Setter Property="Padding" Value="{Binding Path=(controls:DataGridAssist.ColumnHeaderPadding), RelativeSource={RelativeSource Self}}" />
+    <Setter Property="Foreground" Value="{DynamicResource BlackBrush}" />
+    <Setter Property="BorderThickness" Value="0 0 1 1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BoxesBorderBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
+          <DockPanel>
+            <Thumb Name="PART_HeaderGripper" DockPanel.Dock="Right" Margin="0,0,-8,0" Style="{StaticResource GridColumnHeaderGripper}" />
+            <Border Name="HeaderBorder" Padding="{TemplateBinding Control.Padding}" BorderThickness="{TemplateBinding Control.BorderThickness}" BorderBrush="{TemplateBinding Control.BorderBrush}">
+              <ContentPresenter Name="HeaderContent" Margin="{TemplateBinding Control.Padding}" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+            </Border>
+          </DockPanel>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter Value="{DynamicResource BlackBrush}" Property="Foreground" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="GridViewColumnHeader.Role" Value="Floating">
+        <Setter Property="UIElement.Opacity" Value="0.7" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
+              <DockPanel Name="PART_FloatingHeaderCanvas">
+                <Border BorderBrush="{DynamicResource AccentColorBrush}" BorderThickness="1" />
+              </DockPanel>
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Trigger>
+      <Trigger Property="GridViewColumnHeader.Role" Value="Padding">
+        <Setter Property="UIElement.Opacity" Value="0.7" />
+        <Setter Property="Template">
+          <Setter.Value>
+            <ControlTemplate TargetType="{x:Type GridViewColumnHeader}">
+              <Canvas Name="PART_FloatingHeaderCanvas" />
+            </ControlTemplate>
+          </Setter.Value>
+        </Setter>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="GridViewItem" TargetType="{x:Type ListViewItem}">
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+    <Setter Property="FrameworkElement.OverridesDefaultStyle" Value="True" />
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="BorderBrush" Value="#00FFFFFF" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ListBoxItem}">
+          <Border Name="Border" Background="{TemplateBinding Control.Background}" BorderBrush="{DynamicResource MidGrayBrush}" BorderThickness="0 0 0 1" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" Padding="{Binding Path=(controls:ListViewAssist.ListViewItemPadding), RelativeSource={RelativeSource Self}}">
+            <GridViewRowPresenter VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="UIElement.IsKeyboardFocusWithin" Value="True">
+        <Setter Property="BorderBrush" Value="{DynamicResource BoxesBorderBrush}" />
+      </Trigger>
+      <Trigger Property="ListBoxItem.IsSelected" Value="True">
+        <Setter Property="Background">
+          <Setter.Value>
+            <SolidColorBrush Color="{DynamicResource MidGray}" Opacity=".4" />
+          </Setter.Value>
+        </Setter>
+      </Trigger>
+      <Trigger Property="UIElement.IsMouseOver" Value="True">
+        <Setter Property="Background" Value="{DynamicResource FlatButtonGrayBrush}" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="ListBoxItem.IsSelected" Value="True" />
+          <Condition Property="Selector.IsSelectionActive" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Background" Value="{DynamicResource MidGrayBrush}" />
+      </MultiTrigger>
+      <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+        <Setter Property="Background">
+          <Setter.Value>
+            <SolidColorBrush Color="{DynamicResource MidGray}" Opacity=".4" />
+          </Setter.Value>
+        </Setter>
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <converters:ListViewGridViewConverter x:Key="ListViewItemContainerStyleConverter" DefaultValue="{StaticResource ListBoxItem}" ViewValue="{StaticResource GridViewItem}" />
+  <converters:ListViewGridViewConverter x:Key="ListViewTemplateConverter">
+    <converters:ListViewGridViewConverter.DefaultValue>
+      <ControlTemplate TargetType="{x:Type ListView}">
+        <Border BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="true" CornerRadius="{TemplateBinding controls:ControlsAssist.CornerRadius}">
+          <ScrollViewer Focusable="false" Padding="{TemplateBinding Control.Padding}">
+            <ItemsPresenter SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+          </ScrollViewer>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="ItemsControl.IsGrouping" Value="True">
+            <Setter Property="ScrollViewer.CanContentScroll" Value="false" />
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+    </converters:ListViewGridViewConverter.DefaultValue>
+    <converters:ListViewGridViewConverter.ViewValue>
+      <ControlTemplate TargetType="{x:Type ListView}">
+        <Border BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" Background="{TemplateBinding Control.Background}" SnapsToDevicePixels="true" CornerRadius="{TemplateBinding controls:ControlsAssist.CornerRadius}">
+          <ScrollViewer Style="{DynamicResource {x:Static GridView.GridViewScrollViewerStyleKey}}">
+            <ItemsPresenter />
+          </ScrollViewer>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="ItemsControl.IsGrouping" Value="True">
+            <Setter Property="ScrollViewer.CanContentScroll" Value="false" />
+          </Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate>
+    </converters:ListViewGridViewConverter.ViewValue>
+  </converters:ListViewGridViewConverter>
+  <Style x:Key="ListView" TargetType="{x:Type ListView}">
+    <Setter Property="Background" Value="{DynamicResource LightBlackBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource BlackBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BoxesBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="ItemContainerStyle" Value="{Binding Path=View, RelativeSource={RelativeSource Self}, Converter={StaticResource ListViewItemContainerStyleConverter}}" />
+    <Setter Property="Margin" Value="{DynamicResource DefaultMargin}" />
+    <Setter Property="ScrollViewer.PanningMode" Value="Both" />
+    <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+    <Setter Property="FrameworkElement.OverridesDefaultStyle" Value="False" />
+    <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Auto" />
+    <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+    <Setter Property="ScrollViewer.CanContentScroll" Value="True" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="controls:ListBoxAssist.ListBoxItemPadding" Value="2 4" />
+    <Setter Property="controls:ListViewAssist.ListViewItemPadding" Value="2 4" />
+    <Setter Property="controls:DataGridAssist.ColumnHeaderPadding" Value="4" />
+    <Setter Property="controls:ControlsAssist.CornerRadius" Value="{DynamicResource BoxesCornerRadius}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Template" Value="{Binding Path=View, RelativeSource={RelativeSource Self}, Converter={StaticResource ListViewTemplateConverter}}" />
+    <Style.Triggers>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="UIElement.Opacity" Value="{DynamicResource DisableOpacity}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>

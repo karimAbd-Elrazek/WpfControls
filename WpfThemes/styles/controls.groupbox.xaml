@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:WpfThemes.Controls" xmlns:converters="clr-namespace:WpfThemes.Converters">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Colors.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/NumericValues.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <Style x:Key="GroupBox" TargetType="{x:Type GroupBox}">
+    <Setter Property="Background" Value="{DynamicResource CardBackground}" />
+    <Setter Property="Foreground" Value="{DynamicResource BlackBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BoxesBorderBrush}" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="true" />
+    <Setter Property="Padding" Value="8 0 8 8" />
+    <Setter Property="controls:GroupBoxAssist.SimpleHeaderHorizontalAlignment" Value="Left" />
+    <Setter Property="controls:ShadowAssist.ShadowDepth" Value="Depth0" />
+    <Setter Property="Margin" Value="{DynamicResource DefaultMargin}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type GroupBox}">
+          <Border BorderThickness="{TemplateBinding Control.BorderThickness}" BorderBrush="{TemplateBinding Control.BorderBrush}" Background="{TemplateBinding Control.Background}" CornerRadius="{DynamicResource GroupBoxCornerRadius}" Effect="{Binding Path=(controls:ShadowAssist.ShadowDepth), Converter={x:Static converters:ShadowConverter.Instance}, RelativeSource={RelativeSource TemplatedParent}}">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <StackPanel Grid.Row="0" Margin="10 -1 10 0" Orientation="Vertical" HorizontalAlignment="{TemplateBinding controls:GroupBoxAssist.SimpleHeaderHorizontalAlignment}">
+                <GridSplitter HorizontalAlignment="Stretch" VerticalAlignment="Top" IsHitTestVisible="False" Focusable="False" IsManipulationEnabled="False" IsTabStop="False" BorderBrush="{DynamicResource AccentColorBrush}" BorderThickness="0 4 0 0" />
+                <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" Margin="0 2 0 8" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" TextBlock.Foreground="{DynamicResource BlackBrush}" ContentStringFormat="{TemplateBinding HeaderedContentControl.HeaderStringFormat}" ContentTemplate="{TemplateBinding HeaderedContentControl.HeaderTemplate}" ContentTemplateSelector="{TemplateBinding HeaderedContentControl.HeaderTemplateSelector}" />
+              </StackPanel>
+              <ContentPresenter Grid.Row="1" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" Margin="{TemplateBinding Control.Padding}" ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" ContentTemplateSelector="{TemplateBinding ContentControl.ContentTemplateSelector}" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="UIElement.Opacity" Value="{DynamicResource DisableOpacity}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="CardGroupBox" TargetType="{x:Type GroupBox}">
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="Foreground" Value="{DynamicResource BlackBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BoxesBorderBrush}" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="true" />
+    <Setter Property="Padding" Value="8 0 8 8" />
+    <Setter Property="controls:GroupBoxAssist.SimpleHeaderHorizontalAlignment" Value="Left" />
+    <Setter Property="Margin" Value="{DynamicResource DefaultMargin}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type GroupBox}">
+          <controls:Card VerticalAlignment="Stretch" Padding="0 -1 0 0">
+            <Border BorderThickness="0">
+              <Grid>
+                <Grid.RowDefinitions>
+                  <RowDefinition Height="Auto" />
+                  <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Margin="10 0 10 0" Orientation="Vertical" HorizontalAlignment="{TemplateBinding controls:GroupBoxAssist.SimpleHeaderHorizontalAlignment}">
+                  <GridSplitter HorizontalAlignment="Stretch" VerticalAlignment="Top" IsHitTestVisible="False" Focusable="False" IsManipulationEnabled="False" IsTabStop="False" BorderBrush="{DynamicResource AccentColorBrush}" BorderThickness="0 4 0 0" />
+                  <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" Margin="0 2 0 8" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" TextBlock.Foreground="{DynamicResource BlackBrush}" TextBlock.FontWeight="SemiBold" ContentStringFormat="{TemplateBinding HeaderedContentControl.HeaderStringFormat}" ContentTemplate="{TemplateBinding HeaderedContentControl.HeaderTemplate}" ContentTemplateSelector="{TemplateBinding HeaderedContentControl.HeaderTemplateSelector}" />
+                </StackPanel>
+                <ContentPresenter Grid.Row="1" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" Margin="{TemplateBinding Control.Padding}" ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" ContentTemplateSelector="{TemplateBinding ContentControl.ContentTemplateSelector}" />
+              </Grid>
+            </Border>
+          </controls:Card>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="UIElement.Opacity" Value="{DynamicResource DisableOpacity}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>

@@ -1,0 +1,45 @@
+<UserControl x:Class="WpfThemes.Demo.Pages.FlipperDemo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:WpfThemes.Controls;assembly=WpfThemes">
+    <StackPanel>
+        <TextBlock Text="Flipper" Style="{StaticResource Demo.Title}" />
+        <TextBlock Style="{StaticResource Demo.Intro}">
+            A two-sided card that flips between <Run FontWeight="SemiBold">FrontContent</Run> and
+            <Run FontWeight="SemiBold">BackContent</Run> with a 3D rotation. Common uses: reveal-on-click cards, confirm-then-act
+            buttons, settings that hide behind a summary. The flip is driven by a static
+            <Run Style="{StaticResource Demo.Code}">RoutedCommand</Run> — <Run Style="{StaticResource Demo.Code}">Flipper.FlipCommand</Run> — so any control inside the
+            flipper (front OR back) can flip it without writing code-behind.
+        </TextBlock>
+
+        <TextBlock Text="KEY POINTS" Style="{StaticResource Demo.SectionLabel}" />
+        <StackPanel Margin="8,0,0,12">
+            <TextBlock Style="{StaticResource Demo.Bullet}">• Flip from XAML: <Run Style="{StaticResource Demo.Code}">Command="{}{x:Static controls:Flipper.FlipCommand}"</Run>.</TextBlock>
+            <TextBlock Style="{StaticResource Demo.Bullet}">• Or from code: <Run Style="{StaticResource Demo.Code}">Flipper.FlipCommand.Execute(null, myFlipper)</Run>.</TextBlock>
+            <TextBlock Style="{StaticResource Demo.Bullet}">• Boolean state: <Run Style="{StaticResource Demo.Code}">IsFlipped</Run> (DP). Event: <Run Style="{StaticResource Demo.Code}">IsFlippedChanged</Run>.</TextBlock>
+            <TextBlock Style="{StaticResource Demo.Bullet}">• Card-style variant with shadow: <Run Style="{StaticResource Demo.Code}">Style="{}{StaticResource CardFlipper}"</Run>.</TextBlock>
+        </StackPanel>
+
+        <controls:Flipper x:Name="MyFlipper" Width="320" Height="200" HorizontalAlignment="Left">
+            <controls:Flipper.FrontContent>
+                <Border Background="{DynamicResource AccentColorBrush}" CornerRadius="6">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="FRONT" FontSize="32" FontWeight="SemiBold" Foreground="White" />
+                        <TextBlock Text="Press Flip" Foreground="White" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </controls:Flipper.FrontContent>
+            <controls:Flipper.BackContent>
+                <Border Background="{DynamicResource BlackColorBrush}" CornerRadius="6">
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="BACK" FontSize="32" FontWeight="SemiBold" Foreground="White" />
+                        <TextBlock Text="Press Flip again" Foreground="White" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </controls:Flipper.BackContent>
+        </controls:Flipper>
+
+        <Button Content="Flip" Click="Flip_Click" Margin="0,12,0,0"
+                Style="{StaticResource AccentButton}" Padding="14,6" HorizontalAlignment="Left" />
+    </StackPanel>
+</UserControl>

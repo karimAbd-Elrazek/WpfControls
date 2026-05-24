@@ -1,0 +1,47 @@
+<UserControl x:Class="WpfThemes.Demo.Pages.TogglesDemo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Toggles" Style="{StaticResource Demo.Title}" />
+            <TextBlock Style="{StaticResource Demo.Intro}">
+                The themed default styles for <Run FontWeight="SemiBold">CheckBox</Run>, <Run FontWeight="SemiBold">RadioButton</Run>,
+                and <Run FontWeight="SemiBold">ToggleButton</Run> apply automatically. ToggleButton's default key is the
+                <Run Style="{StaticResource Demo.Code}">SwitchToggleButton</Run> style — a switch-like control. CheckBox supports
+                three-state and uses the accent color for the checked glyph; RadioButton groups via <Run Style="{StaticResource Demo.Code}">GroupName</Run>.
+            </TextBlock>
+
+            <TextBlock Text="KEY POINTS" Style="{StaticResource Demo.SectionLabel}" />
+            <StackPanel Margin="8,0,0,12">
+                <TextBlock Style="{StaticResource Demo.Bullet}">• CheckBox supports indeterminate state: <Run Style="{StaticResource Demo.Code}">IsChecked="{}{x:Null}"</Run> with <Run Style="{StaticResource Demo.Code}">IsThreeState="True"</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• RadioButtons share state via <Run Style="{StaticResource Demo.Code}">GroupName</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Default ToggleButton renders as a switch (<Run Style="{StaticResource Demo.Code}">SwitchToggleButton</Run> style).</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Disabled state uses the global <Run Style="{StaticResource Demo.Code}">DisableOpacity</Run> resource (default 0.53).</TextBlock>
+            </StackPanel>
+
+            <GroupBox Header="CheckBox">
+                <StackPanel>
+                    <CheckBox Content="Unchecked" Margin="4" />
+                    <CheckBox Content="Checked" IsChecked="True" Margin="4" />
+                    <CheckBox Content="Indeterminate" IsChecked="{x:Null}" IsThreeState="True" Margin="4" />
+                    <CheckBox Content="Disabled checked" IsChecked="True" IsEnabled="False" Margin="4" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="RadioButton" Margin="0,8,0,0">
+                <StackPanel>
+                    <RadioButton GroupName="g1" Content="Option A" IsChecked="True" Margin="4" />
+                    <RadioButton GroupName="g1" Content="Option B" Margin="4" />
+                    <RadioButton GroupName="g1" Content="Option C — disabled" IsEnabled="False" Margin="4" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="ToggleButton" Margin="0,8,0,0">
+                <WrapPanel>
+                    <ToggleButton Content="Off" Margin="4" Padding="14,6" />
+                    <ToggleButton Content="On" IsChecked="True" Margin="4" Padding="14,6" />
+                </WrapPanel>
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

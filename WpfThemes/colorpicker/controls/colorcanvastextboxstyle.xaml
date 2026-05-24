@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style x:Key="ColorCanvasTextBlockStyle" BasedOn="{StaticResource {x:Type TextBlock}}" TargetType="{x:Type TextBlock}">
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="FontFamily" Value="Courier New" />
+    <Setter Property="TextWrapping" Value="NoWrap" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+  </Style>
+</ResourceDictionary>

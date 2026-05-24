@@ -1,0 +1,75 @@
+<UserControl x:Class="WpfThemes.Demo.Pages.SelectionDemo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Selection controls" Style="{StaticResource Demo.Title}" />
+            <TextBlock Style="{StaticResource Demo.Intro}">
+                <Run FontWeight="SemiBold">ComboBox</Run>, <Run FontWeight="SemiBold">ListBox</Run> and <Run FontWeight="SemiBold">ListView</Run>
+                all pick up themed default styles. ComboBox supports an editable text field and a themed dropdown popup;
+                ListView's GridView renders the column headers with the accent palette. Selection highlight, hover, and
+                disabled visuals are all driven by theme brushes so they recolor on theme switch.
+            </TextBlock>
+
+            <TextBlock Text="KEY POINTS" Style="{StaticResource Demo.SectionLabel}" />
+            <StackPanel Margin="8,0,0,12">
+                <TextBlock Style="{StaticResource Demo.Bullet}">• ComboBox: editable mode via <Run Style="{StaticResource Demo.Code}">IsEditable="True"</Run>; named styles include <Run Style="{StaticResource Demo.Code}">ComboBoxItemStyle</Run>, <Run Style="{StaticResource Demo.Code}">FloatingHintComboBoxTemplate</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• ListBox: items can act as toggles via <Run Style="{StaticResource Demo.Code}">controls:ListBoxAssist.IsToggle="True"</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• ListView: virtualization helpers like <Run Style="{StaticResource Demo.Code}">controls:ListViewAssist.EnableColumnVirtualization</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Hint placeholder on ComboBox: <Run Style="{StaticResource Demo.Code}">controls:HintAssist.Hint="…"</Run>.</TextBlock>
+            </StackPanel>
+
+            <GroupBox Header="ComboBox">
+                <StackPanel>
+                    <ComboBox Width="260" HorizontalAlignment="Left" Margin="4" SelectedIndex="0">
+                        <ComboBoxItem Content="Alpha" />
+                        <ComboBoxItem Content="Bravo" />
+                        <ComboBoxItem Content="Charlie" />
+                        <ComboBoxItem Content="Delta" />
+                    </ComboBox>
+                    <ComboBox Width="260" HorizontalAlignment="Left" Margin="4" IsEditable="True" Text="Editable" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="ListBox" Margin="0,8,0,0">
+                <ListBox Height="140" Width="260" HorizontalAlignment="Left">
+                    <ListBoxItem Content="One" />
+                    <ListBoxItem Content="Two" />
+                    <ListBoxItem Content="Three" />
+                    <ListBoxItem Content="Four" />
+                    <ListBoxItem Content="Five" />
+                </ListBox>
+            </GroupBox>
+
+            <GroupBox Header="ListView" Margin="0,8,0,0">
+                <ListView Height="160" Width="420" HorizontalAlignment="Left">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Name" Width="160" DisplayMemberBinding="{Binding Name}" />
+                            <GridViewColumn Header="Value" Width="80" DisplayMemberBinding="{Binding Value}" />
+                            <GridViewColumn Header="Note" Width="160" DisplayMemberBinding="{Binding Note}" />
+                        </GridView>
+                    </ListView.View>
+                    <ListViewItem>
+                        <ListViewItem.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Sample 1" Width="160" />
+                                <TextBlock Text="42" Width="80" />
+                                <TextBlock Text="ok" />
+                            </StackPanel>
+                        </ListViewItem.Content>
+                    </ListViewItem>
+                    <ListViewItem>
+                        <ListViewItem.Content>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="Sample 2" Width="160" />
+                                <TextBlock Text="13" Width="80" />
+                                <TextBlock Text="warn" />
+                            </StackPanel>
+                        </ListViewItem.Content>
+                    </ListViewItem>
+                </ListView>
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

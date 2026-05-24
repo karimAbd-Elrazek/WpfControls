@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:transitions="clr-namespace:WpfThemes.Transitions">
+  <Style x:Key="{x:Type transitions:BlinkControl}" TargetType="{x:Type transitions:BlinkControl}">
+    <Setter Property="UIElement.IsHitTestVisible" Value="False" />
+    <Setter Property="Background" Value="#FFFFFFFF" />
+    <Setter Property="transitions:BlinkControl.FromOpacity" Value="1.0" />
+    <Setter Property="transitions:BlinkControl.ToOpacity" Value="0.0" />
+    <Setter Property="transitions:BlinkControl.RadiusX" Value="0" />
+    <Setter Property="transitions:BlinkControl.RadiusY" Value="0" />
+    <Setter Property="transitions:BlinkControl.Duration" Value="300" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type transitions:BlinkControl}">
+          <Rectangle Name="PART_Background" Opacity="{TemplateBinding transitions:BlinkControl.FromOpacity}" RadiusX="{TemplateBinding transitions:BlinkControl.RadiusX}" RadiusY="{TemplateBinding transitions:BlinkControl.RadiusY}" StrokeThickness="0" IsHitTestVisible="{TemplateBinding UIElement.IsHitTestVisible}" Fill="{TemplateBinding Control.Background}" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

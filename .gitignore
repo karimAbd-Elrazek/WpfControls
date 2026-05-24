@@ -1,0 +1,56 @@
+# Build output
+bin/
+obj/
+out/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# ReSharper / Rider local caches
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# NuGet
+*.nupkg
+**/packages/*
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+
+# MSBuild
+*.binlog
+*.pidb
+*.svclog
+*.scc
+
+# Logs / temp
+*.log
+*.tlog
+*.tmp_proj
+*.tmp
+
+# OS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Tooling artifacts
+.claude/
+.cr/
+
+# Test results
+TestResults/
+*.coverage
+*.coveragexml

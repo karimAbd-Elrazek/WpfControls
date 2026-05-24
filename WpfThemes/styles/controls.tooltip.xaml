@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:WpfThemes.Controls" xmlns:converters="clr-namespace:WpfThemes.Converters" xmlns:transitions="clr-namespace:WpfThemes.Transitions">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Colors.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <Style x:Key="ToolTip" TargetType="{x:Type ToolTip}">
+    <Setter Property="Background" Value="{DynamicResource LightBlackBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource BlackBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BoxesBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="ToolTip.Placement" Value="Top" />
+    <Setter Property="ToolTip.VerticalOffset" Value="15" />
+    <Setter Property="MaxWidth" Value="500" />
+    <Setter Property="ToolTipService.InitialShowDelay" Value="100" />
+    <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
+    <Setter Property="ToolTipService.ShowDuration" Value="10000" />
+    <Setter Property="transitions:Transitions.Translate" Value="{transitions:TranslateParams From='0,20', To='0,0', Duration=200, TransitionOn=Visibility}" />
+    <Setter Property="transitions:Transitions.Opacity" Value="{transitions:OpacityParams From=0, To=1, Duration=200, TransitionOn=Visibility}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type ToolTip}">
+          <Border Background="{TemplateBinding Control.Background}" BorderThickness="{TemplateBinding Control.BorderThickness}" BorderBrush="{TemplateBinding Control.BorderBrush}" CornerRadius="{DynamicResource PopUpCornerRadius}" Margin="{TemplateBinding FrameworkElement.Margin}">
+            <ContentPresenter Name="ContentPresenter" Margin="{TemplateBinding Control.Padding}" Content="{TemplateBinding ContentControl.Content}" ContentTemplate="{TemplateBinding ContentControl.ContentTemplate}" ContentStringFormat="{TemplateBinding ContentControl.ContentStringFormat}">
+              <FrameworkElement.Resources>
+                <ResourceDictionary>
+                  <Style x:Key="{x:Type TextBlock}" TargetType="{x:Type TextBlock}">
+                    <Setter Property="TextWrapping" Value="Wrap" />
+                  </Style>
+                </ResourceDictionary>
+              </FrameworkElement.Resources>
+            </ContentPresenter>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+</ResourceDictionary>

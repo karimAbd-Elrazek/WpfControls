@@ -1,0 +1,52 @@
+<UserControl x:Class="WpfThemes.Demo.Pages.TextInputsDemo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:WpfThemes.Controls;assembly=WpfThemes">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Text Inputs" Style="{StaticResource Demo.Title}" />
+            <TextBlock Style="{StaticResource Demo.Intro}">
+                Themed input controls: <Run FontWeight="SemiBold">TextBox</Run>, <Run FontWeight="SemiBold">PasswordBox</Run>,
+                <Run FontWeight="SemiBold">RichTextBox</Run>, and the library's own <Run FontWeight="SemiBold">NumericBox</Run>.
+                All standard text controls accept the attached <Run Style="{StaticResource Demo.Code}">HintAssist.Hint</Run>
+                property to display a floating placeholder (SmartHint) that lifts on focus. NumericBox adds spinner buttons,
+                range clamping, and culture-aware parsing on top of a TextBox.
+            </TextBlock>
+
+            <TextBlock Text="KEY POINTS" Style="{StaticResource Demo.SectionLabel}" />
+            <StackPanel Margin="8,0,0,12">
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Floating placeholder: <Run Style="{StaticResource Demo.Code}">controls:HintAssist.Hint="Email"</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Inline clear button: <Run Style="{StaticResource Demo.Code}">controls:TextFieldAssist.HasClearButton="True"</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Borderless variant: <Run Style="{StaticResource Demo.Code}">Style="{}{StaticResource BorderlessTextBox}"</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• NumericBox key DPs: <Run Style="{StaticResource Demo.Code}">Value</Run> (double?), <Run Style="{StaticResource Demo.Code}">Minimum</Run>, <Run Style="{StaticResource Demo.Code}">Maximum</Run>, <Run Style="{StaticResource Demo.Code}">Interval</Run>, <Run Style="{StaticResource Demo.Code}">StringFormat</Run>, <Run Style="{StaticResource Demo.Code}">HideUpDownButtons</Run>, <Run Style="{StaticResource Demo.Code}">NumericInputMode</Run>, <Run Style="{StaticResource Demo.Code}">Culture</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• NumericBox events: <Run Style="{StaticResource Demo.Code}">ValueChanged</Run>, <Run Style="{StaticResource Demo.Code}">MaximumReached</Run>, <Run Style="{StaticResource Demo.Code}">MinimumReached</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• PasswordBox supports the same <Run Style="{StaticResource Demo.Code}">HintAssist.Hint</Run> binding.</TextBlock>
+            </StackPanel>
+
+            <GroupBox Header="TextBox + SmartHint">
+                <StackPanel>
+                    <TextBox controls:HintAssist.Hint="Name" Margin="4" Width="260" HorizontalAlignment="Left" />
+                    <TextBox controls:HintAssist.Hint="Email" Margin="4" Width="260" HorizontalAlignment="Left" />
+                    <TextBox Margin="4" Width="260" HorizontalAlignment="Left" Text="With initial text" />
+                    <TextBox Margin="4" Width="260" HorizontalAlignment="Left" IsReadOnly="True" Text="Read-only" />
+                    <TextBox Margin="4" Width="260" HorizontalAlignment="Left" IsEnabled="False" Text="Disabled" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="PasswordBox" Margin="0,8,0,0">
+                <PasswordBox controls:HintAssist.Hint="Password" Width="260" HorizontalAlignment="Left" Margin="4" />
+            </GroupBox>
+
+            <GroupBox Header="NumericBox" Margin="0,8,0,0">
+                <StackPanel>
+                    <controls:NumericBox Value="42" Minimum="0" Maximum="100" Margin="4" Width="260" HorizontalAlignment="Left" />
+                    <controls:NumericBox Value="3.14" Minimum="-10" Maximum="10" Margin="4" Width="260" HorizontalAlignment="Left" />
+                </StackPanel>
+            </GroupBox>
+
+            <GroupBox Header="RichTextBox" Margin="0,8,0,0">
+                <RichTextBox Height="120" />
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

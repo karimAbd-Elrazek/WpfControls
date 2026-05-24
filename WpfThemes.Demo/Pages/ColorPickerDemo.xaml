@@ -1,0 +1,33 @@
+<UserControl x:Class="WpfThemes.Demo.Pages.ColorPickerDemo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:cp="clr-namespace:WpfThemes.ColorPicker.Controls;assembly=WpfThemes">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="ColorPicker" Style="{StaticResource Demo.Title}" />
+            <TextBlock Style="{StaticResource Demo.Intro}">
+                Two color-picking surfaces shipped under <Run Style="{StaticResource Demo.Code}">WpfThemes.ColorPicker.Controls</Run>:
+                <Run FontWeight="SemiBold">ColorPicker</Run> (compact dropdown with standard, available and recent swatches), and
+                <Run FontWeight="SemiBold">ColorCanvas</Run> (full saturation+value canvas, hue slider, optional alpha,
+                hex/RGB/HSB inputs). Both expose the same <Run Style="{StaticResource Demo.Code}">SelectedColor</Run> dependency property.
+            </TextBlock>
+
+            <TextBlock Text="KEY POINTS" Style="{StaticResource Demo.SectionLabel}" />
+            <StackPanel Margin="8,0,0,12">
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Bind colors via <Run Style="{StaticResource Demo.Code}">SelectedColor</Run> (Color, two-way).</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Customize palettes: <Run Style="{StaticResource Demo.Code}">AvailableColors</Run>, <Run Style="{StaticResource Demo.Code}">RecentColors</Run>; toggle sections with <Run Style="{StaticResource Demo.Code}">ShowStandardColors</Run>, <Run Style="{StaticResource Demo.Code}">ShowAvailableColors</Run>, <Run Style="{StaticResource Demo.Code}">ShowRecentColors</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Alpha channel: <Run Style="{StaticResource Demo.Code}">UsingAlphaChannel="True"</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Mode switching on ColorPicker: <Run Style="{StaticResource Demo.Code}">ColorMode="ColorPalette"</Run> / <Run Style="{StaticResource Demo.Code}">"ColorCanvas"</Run>.</TextBlock>
+                <TextBlock Style="{StaticResource Demo.Bullet}">• Event: <Run Style="{StaticResource Demo.Code}">SelectedColorChanged</Run>.</TextBlock>
+            </StackPanel>
+
+            <GroupBox Header="ColorPicker">
+                <cp:ColorPicker Width="280" HorizontalAlignment="Left" Margin="4" />
+            </GroupBox>
+
+            <GroupBox Header="ColorCanvas" Margin="0,8,0,0">
+                <cp:ColorCanvas Width="320" Height="280" HorizontalAlignment="Left" />
+            </GroupBox>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

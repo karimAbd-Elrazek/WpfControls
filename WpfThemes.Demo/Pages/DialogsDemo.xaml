@@ -1,0 +1,33 @@
+<UserControl x:Class="WpfThemes.Demo.Pages.DialogsDemo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Text="Dialogs" Style="{StaticResource Demo.Title}" />
+        <TextBlock Style="{StaticResource Demo.Intro}">
+            Modal in-window dialogs hosted directly by the <Run FontWeight="SemiBold">ThemedWindow</Run> — no separate OS window, no
+            <Run Style="{StaticResource Demo.Code}">ShowDialog()</Run>. The static <Run FontWeight="SemiBold">DialogManager</Run> opens dialogs that slide in,
+            dim the rest of the window via the overlay brush, and return an awaitable result.
+            Built-ins: <Run FontWeight="SemiBold">MessageDialog</Run> (info / yes-no / yes-no-cancel),
+            <Run FontWeight="SemiBold">InputDialog</Run> (single text field),
+            <Run FontWeight="SemiBold">ProgressDialog</Run> (cancellable, indeterminate or determinate),
+            <Run FontWeight="SemiBold">CustomDialog</Run> (host your own content).
+        </TextBlock>
+
+        <TextBlock Text="KEY POINTS" Style="{StaticResource Demo.SectionLabel}" />
+        <StackPanel Margin="8,0,0,12">
+            <TextBlock Style="{StaticResource Demo.Bullet}">• Awaitable API: <Run Style="{StaticResource Demo.Code}">await window.ShowMessageAsync(...)</Run>, <Run Style="{StaticResource Demo.Code}">ShowInputAsync</Run>, <Run Style="{StaticResource Demo.Code}">ShowProgressAsync</Run>.</TextBlock>
+            <TextBlock Style="{StaticResource Demo.Bullet}">• Style via <Run Style="{StaticResource Demo.Code}">MetroDialogSettings</Run>: button text, accent color, custom validation.</TextBlock>
+            <TextBlock Style="{StaticResource Demo.Bullet}">• Read-only flag <Run Style="{StaticResource Demo.Code}">ThemedWindow.IsAnyDialogOpen</Run> reflects whether any dialog is currently active.</TextBlock>
+            <TextBlock Style="{StaticResource Demo.Bullet}">• Custom content: derive from <Run Style="{StaticResource Demo.Code}">BaseDialog</Run> and <Run Style="{StaticResource Demo.Code}">ShowMetroDialogAsync</Run>.</TextBlock>
+        </StackPanel>
+
+        <WrapPanel>
+            <Button Content="Message dialog" Click="Message_Click"   Margin="4" Padding="14,6" Style="{StaticResource AccentButton}" />
+            <Button Content="Input dialog"   Click="Input_Click"     Margin="4" Padding="14,6" />
+            <Button Content="Progress dialog" Click="Progress_Click" Margin="4" Padding="14,6" />
+            <Button Content="Confirm (yes/no)" Click="Confirm_Click" Margin="4" Padding="14,6" />
+        </WrapPanel>
+
+        <TextBlock x:Name="Output" Margin="0,12,0,0" FontFamily="Consolas" />
+    </StackPanel>
+</UserControl>

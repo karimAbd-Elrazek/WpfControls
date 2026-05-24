@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:WpfThemes.Controls" xmlns:controlzEx="clr-namespace:ControlzEx" xmlns:converters="clr-namespace:WpfThemes.Converters">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.Shadows.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/NumericValues.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Colors.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.DataGrid.ComboBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Thumb.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.CheckBox.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.TextBox.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+  <converters:NotZeroToVisibilityConverter x:Key="NotZeroToVisibilityConverter" />
+  <Style x:Key="DataGridCheckBoxColumnStyle" BasedOn="{StaticResource CheckBox}" TargetType="{x:Type CheckBox}">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="UIElement.IsHitTestVisible" Value="False" />
+    <Setter Property="Focusable" Value="False" />
+  </Style>
+  <Style x:Key="DataGridCheckBoxColumnEditingStyle" BasedOn="{StaticResource CheckBox}" TargetType="{x:Type CheckBox}">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style x:Key="{ComponentResourceKey ResourceId=DataGridComboBoxColumnStyle, TypeInTargetAssembly={x:Type ComboBox}}" BasedOn="{StaticResource DataGridComboBox}" TargetType="{x:Type ComboBox}">
+    <Setter Property="UIElement.IsHitTestVisible" Value="False" />
+    <Setter Property="Focusable" Value="False" />
+  </Style>
+  <Style x:Key="{ComponentResourceKey ResourceId=DataGridComboBoxColumnEditingStyle, TypeInTargetAssembly={x:Type ComboBox}}" BasedOn="{StaticResource DataGridComboBox}" TargetType="{x:Type ComboBox}" />
+  <Style x:Key="DataGridTextColumnEditingStyle" BasedOn="{StaticResource BorderlessTextBox}" TargetType="{x:Type TextBox}">
+    <Setter Property="Margin" Value="0 0 0 -5" />
+    <Setter Property="BorderThickness" Value="0 0 0 2" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentColorBrush}" />
+    <Setter Property="controls:ControlsAssist.CornerRadius" Value="0" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type TextBox}">
+          <Border Name="border" Padding="0 -1 0 3" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="True">
+            <Grid>
+              <ScrollViewer Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+              <controls:SmartHint x:Name="Hint" Margin="1 0" FontSize="{TemplateBinding Control.FontSize}" Hint="{Binding Path=(controls:HintAssist.Hint), RelativeSource={RelativeSource TemplatedParent}}" HintOpacity="{Binding Path=(controls:HintAssist.HintOpacity), RelativeSource={RelativeSource TemplatedParent}}" HintProxy="{Binding Converter={x:Static converters:HintProxyFabricConverter.Instance}, RelativeSource={RelativeSource TemplatedParent}}" UseFloating="{Binding Path=(controls:HintAssist.IsFloating), RelativeSource={RelativeSource TemplatedParent}}" />
+            </Grid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DataGridTextColumnPopupEditingStyle" BasedOn="{StaticResource BorderlessTextBox}" TargetType="{x:Type TextBox}">
+    <Setter Property="Margin" Value="0 0 0 -5" />
+    <Setter Property="BorderThickness" Value="0 0 0 2" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentColorBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type TextBox}">
+          <Grid>
+            <controlzEx:PopupEx AllowsTransparency="True" HorizontalOffset="-6" IsOpen="True" Placement="RelativePoint" PopupAnimation="Fade" VerticalOffset="-6" PlacementTarget="{Binding RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type DataGridCell}}}">
+              <Grid>
+                <AdornerDecorator CacheMode="{Binding Path=(controls:ShadowAssist.CacheMode), RelativeSource={RelativeSource Self}}">
+                  <Border Margin="5 5 5 5" Background="{DynamicResource BlackBrush}" BorderThickness="1" CornerRadius="2" Effect="{StaticResource ShadowDepth2}" />
+                </AdornerDecorator>
+                <Border Margin="5 5 5 5" Padding="16" Background="#00FFFFFF" BorderBrush="{DynamicResource MidGrayBrush}" BorderThickness="1" CornerRadius="2">
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Border Padding="0 -1 0 3" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="True">
+                      <Grid>
+                        <ScrollViewer Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+                        <controls:SmartHint x:Name="Hint" Margin="1 0" FontSize="{TemplateBinding Control.FontSize}" Hint="{Binding Path=(controls:HintAssist.Hint), RelativeSource={RelativeSource TemplatedParent}}" HintOpacity="{Binding Path=(controls:HintAssist.HintOpacity), RelativeSource={RelativeSource TemplatedParent}}" HintProxy="{Binding Converter={x:Static converters:HintProxyFabricConverter.Instance}, RelativeSource={RelativeSource TemplatedParent}}" UseFloating="{Binding Path=(controls:HintAssist.IsFloating), RelativeSource={RelativeSource TemplatedParent}}" />
+                      </Grid>
+                    </Border>
+                    <TextBlock Grid.Row="1" HorizontalAlignment="Right" Opacity=".56" Visibility="{TemplateBinding MaxLength, Converter={StaticResource NotZeroToVisibilityConverter}}">
+                      <TextBlock.Text>
+                        <MultiBinding StringFormat="{}{0}/{1}">
+                          <Binding Path="Text.Length" RelativeSource="{RelativeSource TemplatedParent}" />
+                          <Binding Path="MaxLength" RelativeSource="{RelativeSource TemplatedParent}" />
+                        </MultiBinding>
+                      </TextBlock.Text>
+                    </TextBlock>
+                  </Grid>
+                </Border>
+              </Grid>
+            </controlzEx:PopupEx>
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="{ComponentResourceKey ResourceId=DataGridSelectAllButtonStyle, TypeInTargetAssembly={x:Type DataGrid}}" TargetType="{x:Type Button}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type Button}">
+          <Grid>
+            <Rectangle Name="Border" Fill="{DynamicResource {x:Static SystemColors.ControlBrushKey}}" SnapsToDevicePixels="True" />
+            <Polygon Name="Arrow" Margin="8 8 3 3" HorizontalAlignment="Right" VerticalAlignment="Bottom" Fill="#FF000000" Opacity="0.15" Points="0,10 10,10 10,0" Stretch="Uniform" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter TargetName="Border" Value="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}" Property="Shape.Stroke" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="True">
+              <Setter TargetName="Border" Value="{DynamicResource {x:Static SystemColors.ControlDarkBrushKey}}" Property="Shape.Fill" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="Arrow" Property="Visibility" Value="Collapsed" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DataGridCell" TargetType="{x:Type DataGridCell}">
+    <Setter Property="Padding" Value="{Binding Path=(controls:DataGridAssist.CellPadding), RelativeSource={RelativeSource Self}}" />
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="BorderBrush" Value="#00FFFFFF" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGridCell}">
+          <Border Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="True">
+            <ContentPresenter Margin="{TemplateBinding Control.Padding}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="UIElement.IsKeyboardFocusWithin" Value="True">
+        <Setter Property="BorderBrush" Value="{DynamicResource BoxesBorderBrush}" />
+      </Trigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="DataGridCell.IsSelected" Value="True" />
+          <Condition Property="Selector.IsSelectionActive" Value="False" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Foreground" Value="{DynamicResource BlackBrush}" />
+        <Setter Property="Background">
+          <Setter.Value>
+            <SolidColorBrush Opacity=".4" Color="{DynamicResource FlatButtonGray}" />
+          </Setter.Value>
+        </Setter>
+      </MultiTrigger>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="DataGridCell.IsSelected" Value="True" />
+          <Condition Property="Selector.IsSelectionActive" Value="True" />
+        </MultiTrigger.Conditions>
+        <Setter Property="Foreground" Value="{DynamicResource BlackBrush}" />
+        <Setter Property="Background">
+          <Setter.Value>
+            <SolidColorBrush Opacity=".4" Color="{DynamicResource FlatButtonGray}" />
+          </Setter.Value>
+        </Setter>
+      </MultiTrigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="UIElement.Opacity" Value="{DynamicResource DisableOpacity}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="DataGridColumnHeader" TargetType="{x:Type DataGridColumnHeader}">
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="TextBlock.FontSize" Value="12" />
+    <Setter Property="TextBlock.FontWeight" Value="Medium" />
+    <Setter Property="Padding" Value="{Binding Path=(controls:DataGridAssist.ColumnHeaderPadding), RelativeSource={RelativeSource Self}}" />
+    <Setter Property="Foreground" Value="{DynamicResource BlackBrush}" />
+    <Setter Property="BorderThickness" Value="0 0 1 1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BoxesBorderBrush}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGridColumnHeader}">
+          <FrameworkTemplate.Resources>
+            <ResourceDictionary>
+              <Storyboard x:Key="GoToVisible">
+                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SortDirectionIndicator" Storyboard.TargetProperty="Width">
+                  <EasingDoubleKeyFrame KeyTime="0:0:0.0" Value="0" />
+                  <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="12" />
+                </DoubleAnimationUsingKeyFrames>
+              </Storyboard>
+              <Storyboard x:Key="GoToHidden">
+                <DoubleAnimationUsingKeyFrames Storyboard.TargetName="SortDirectionIndicator" Storyboard.TargetProperty="Width">
+                  <EasingDoubleKeyFrame KeyTime="0:0:0.0" Value="12" />
+                  <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="0" />
+                </DoubleAnimationUsingKeyFrames>
+              </Storyboard>
+            </ResourceDictionary>
+          </FrameworkTemplate.Resources>
+          <Grid>
+            <Border Padding="{TemplateBinding Control.Padding}" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}">
+              <Grid Background="#00FFFFFF">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto" />
+                  <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <controls:ListSortDirectionIndicator x:Name="SortDirectionIndicator" Grid.Column="0" Width="0" Height="12" ListSortDirection="{TemplateBinding DataGridColumnHeader.SortDirection}" />
+                <ContentPresenter Grid.Column="1" Margin="{TemplateBinding Control.Padding}" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+              </Grid>
+            </Border>
+            <Thumb Name="PART_LeftHeaderGripper" HorizontalAlignment="Left" Style="{StaticResource GridColumnHeaderGripper}" />
+            <Thumb Name="PART_RightHeaderGripper" HorizontalAlignment="Right" Style="{StaticResource GridColumnHeaderGripper}" />
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="UIElement.IsMouseOver" Value="True">
+              <Setter Value="{DynamicResource AccentColorBrush}" Property="Foreground" />
+            </Trigger>
+            <Trigger Property="IsPressed" Value="true">
+              <Setter Value="{DynamicResource FlatButtonGrayBrush}" Property="Background" />
+            </Trigger>
+            <Trigger Property="DataGridColumnHeader.SortDirection" Value="Ascending">
+              <Setter Value="{DynamicResource AccentColorBrush}" Property="Foreground" />
+            </Trigger>
+            <Trigger Property="DataGridColumnHeader.SortDirection" Value="Descending">
+              <Setter Value="{DynamicResource AccentColorBrush}" Property="Foreground" />
+            </Trigger>
+            <Trigger SourceName="SortDirectionIndicator" Property="controls:ListSortDirectionIndicator.IsNeutral" Value="False">
+              <TriggerBase.EnterActions>
+                <BeginStoryboard Name="GoToVisible" Storyboard="{StaticResource GoToVisible}" />
+              </TriggerBase.EnterActions>
+              <TriggerBase.ExitActions>
+                <RemoveStoryboard BeginStoryboardName="GoToVisible" />
+                <BeginStoryboard Storyboard="{StaticResource GoToHidden}" />
+              </TriggerBase.ExitActions>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DataGridRowHeader" TargetType="{x:Type DataGridRowHeader}">
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGridRowHeader}">
+          <Grid MinWidth="24">
+            <Border Padding="{TemplateBinding Control.Padding}" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}">
+              <StackPanel Orientation="Horizontal">
+                <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+                <Control SnapsToDevicePixels="false" Template="{Binding ValidationErrorTemplate, RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}}}" Visibility="{Binding (Validation.HasError), Converter={StaticResource BooleanToVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGridRow}}}" />
+              </StackPanel>
+            </Border>
+            <Thumb Name="PART_TopHeaderGripper" VerticalAlignment="Top" Style="{StaticResource GridRowHeaderGripper}" />
+            <Thumb Name="PART_BottomHeaderGripper" VerticalAlignment="Bottom" Style="{StaticResource GridRowHeaderGripper}" />
+          </Grid>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+  <Style x:Key="DataGridRow" TargetType="{x:Type DataGridRow}">
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="true" />
+    <Setter Property="Validation.ErrorTemplate" Value="{x:Null}" />
+    <Setter Property="DataGridRow.ValidationErrorTemplate">
+      <Setter.Value>
+        <ControlTemplate>
+          <TextBlock Margin="2 0 0 0" VerticalAlignment="Center" Foreground="#d50000" Text="!" />
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGridRow}">
+          <Border Name="DGR_Border" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="True">
+            <SelectiveScrollingGrid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+              </Grid.RowDefinitions>
+              <DataGridCellsPresenter Grid.Column="1" ItemsPanel="{TemplateBinding DataGridRow.ItemsPanel}" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+              <DataGridDetailsPresenter Grid.Row="1" Grid.Column="1" Visibility="{TemplateBinding DataGridRow.DetailsVisibility}" SelectiveScrollingGrid.SelectiveScrollingOrientation="{Binding AreRowDetailsFrozen, ConverterParameter={x:Static SelectiveScrollingOrientation.Vertical}, Converter={x:Static DataGrid.RowDetailsScrollingConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+              <DataGridRowHeader Grid.RowSpan="2" SelectiveScrollingGrid.SelectiveScrollingOrientation="Vertical" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Row}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+            </SelectiveScrollingGrid>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <Trigger Property="DataGridRow.IsSelected" Value="True">
+        <Setter Property="Background">
+          <Setter.Value>
+            <SolidColorBrush Opacity=".4" Color="{DynamicResource FlatButtonGray}" />
+          </Setter.Value>
+        </Setter>
+      </Trigger>
+      <Trigger Property="UIElement.IsMouseOver" Value="True">
+        <Setter Property="Background">
+          <Setter.Value>
+            <SolidColorBrush Opacity=".4" Color="{DynamicResource FlatButtonGray}" />
+          </Setter.Value>
+        </Setter>
+      </Trigger>
+      <Trigger Property="DataGridRow.IsNewItem" Value="True">
+        <Setter Property="Margin" Value="{Binding NewItemMargin, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="DataGrid" TargetType="{x:Type DataGrid}">
+    <Setter Property="Background" Value="{DynamicResource LightBlackBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource BlackBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BoxesBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="DataGrid.GridLinesVisibility" Value="All" />
+    <Setter Property="Margin" Value="{DynamicResource DefaultMargin}" />
+    <Setter Property="DataGrid.AutoGenerateColumns" Value="False" />
+    <Setter Property="DataGrid.RowDetailsVisibilityMode" Value="VisibleWhenSelected" />
+    <Setter Property="DataGrid.HeadersVisibility" Value="Column" />
+    <Setter Property="ScrollViewer.CanContentScroll" Value="true" />
+    <Setter Property="ScrollViewer.PanningMode" Value="Both" />
+    <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
+    <Setter Property="DataGrid.HorizontalGridLinesBrush" Value="{DynamicResource MidGrayBrush}" />
+    <Setter Property="DataGrid.VerticalGridLinesBrush" Value="{DynamicResource MidGrayBrush}" />
+    <Setter Property="controls:DataGridAssist.AutoGeneratedCheckBoxStyle" Value="{StaticResource DataGridCheckBoxColumnStyle}" />
+    <Setter Property="controls:DataGridAssist.AutoGeneratedEditingCheckBoxStyle" Value="{StaticResource DataGridCheckBoxColumnEditingStyle}" />
+    <Setter Property="controls:DataGridAssist.AutoGeneratedEditingTextStyle" Value="{StaticResource DataGridTextColumnEditingStyle}" />
+    <Setter Property="controls:DataGridAssist.EnableEditBoxAssist" Value="True" />
+    <Setter Property="controls:DataGridAssist.ColumnHeaderPadding" Value="4" />
+    <Setter Property="controls:DataGridAssist.CellPadding" Value="4 2" />
+    <Setter Property="controls:ControlsAssist.CornerRadius" Value="{DynamicResource BoxesCornerRadius}" />
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type DataGrid}">
+          <Border Padding="{TemplateBinding Control.Padding}" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="True" CornerRadius="{TemplateBinding controls:ControlsAssist.CornerRadius}">
+            <ScrollViewer Name="DG_ScrollViewer" Focusable="false">
+              <Control.Template>
+                <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="Auto" />
+                      <ColumnDefinition Width="*" />
+                      <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="Auto" />
+                      <RowDefinition Height="*" />
+                      <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Button Command="{x:Static DataGrid.SelectAllCommand}" Focusable="false" Width="{Binding CellsPanelHorizontalOffset, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" Style="{DynamicResource {ComponentResourceKey ResourceId=DataGridSelectAllButtonStyle, TypeInTargetAssembly={x:Type DataGrid}}}" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.All}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                    <Border Grid.Column="1" BorderBrush="{DynamicResource MidGrayBrush}" BorderThickness="0 0 0 1" Visibility="{Binding HeadersVisibility, ConverterParameter={x:Static DataGridHeadersVisibility.Column}, Converter={x:Static DataGrid.HeadersVisibilityConverter}, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}">
+                      <DataGridColumnHeadersPresenter Name="PART_ColumnHeadersPresenter" />
+                    </Border>
+                    <ScrollContentPresenter Name="PART_ScrollContentPresenter" Grid.Row="1" Grid.ColumnSpan="2" CanContentScroll="{TemplateBinding ScrollViewer.CanContentScroll}" />
+                    <ScrollBar Name="PART_VerticalScrollBar" Grid.Row="1" Grid.Column="2" Maximum="{TemplateBinding ScrollViewer.ScrollableHeight}" Orientation="Vertical" ViewportSize="{TemplateBinding ScrollViewer.ViewportHeight}" Visibility="{TemplateBinding ScrollViewer.ComputedVerticalScrollBarVisibility}" Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                    <Grid Row="2" Column="1">
+                      <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="{Binding NonFrozenColumnsViewportHorizontalOffset, RelativeSource={RelativeSource AncestorType={x:Type DataGrid}}}" />
+                        <ColumnDefinition Width="*" />
+                      </Grid.ColumnDefinitions>
+                      <ScrollBar Name="PART_HorizontalScrollBar" Grid.Column="1" Maximum="{TemplateBinding ScrollViewer.ScrollableWidth}" Orientation="Horizontal" ViewportSize="{TemplateBinding ScrollViewer.ViewportWidth}" Visibility="{TemplateBinding ScrollViewer.ComputedHorizontalScrollBarVisibility}" Value="{Binding HorizontalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                    </Grid>
+                  </Grid>
+                </ControlTemplate>
+              </Control.Template>
+              <ItemsPresenter SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" />
+            </ScrollViewer>
+          </Border>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Style.Triggers>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="ItemsControl.IsGrouping" Value="true" />
+          <Condition Property="VirtualizingPanel.IsVirtualizingWhenGrouping" Value="false" />
+        </MultiTrigger.Conditions>
+        <Setter Property="ScrollViewer.CanContentScroll" Value="false" />
+      </MultiTrigger>
+      <Trigger Property="IsEnabled" Value="False">
+        <Setter Property="UIElement.Opacity" Value="{DynamicResource DisableOpacity}" />
+      </Trigger>
+    </Style.Triggers>
+  </Style>
+</ResourceDictionary>

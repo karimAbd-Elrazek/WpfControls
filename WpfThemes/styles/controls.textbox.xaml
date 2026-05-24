@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:WpfThemes.Controls" xmlns:converters="clr-namespace:WpfThemes.Converters">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Colors.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/Controls.Buttons.xaml" />
+    <ResourceDictionary Source="pack://application:,,,/WpfThemes;component/Styles/NumericValues.xaml" />
+  </ResourceDictionary.MergedDictionaries>
+  <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+  <converters:TextFieldHintVisibilityConverter x:Key="TextFieldHintVisibilityConverter" />
+  <converters:TextBoxContextMenuLocalizationConverter x:Key="TextBoxContextMenuLocalizationConverter" />
+  <converters:CornerRadiusToUnderlineMarginConverter x:Key="BottomCornerRadiusToZeroConverter" />
+  <Style x:Key="TextBox" TargetType="{x:Type TextBox}">
+    <Setter Property="Foreground" Value="{DynamicResource BlackBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BoxesBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="controls:TextFieldAssist.TextBoxViewMargin" Value="1 0 1 0" />
+    <Setter Property="Background" Value="{DynamicResource WhiteBrush}" />
+    <Setter Property="TextBoxBase.CaretBrush" Value="{DynamicResource AccentColorBrush}" />
+    <Setter Property="KeyboardNavigation.TabNavigation" Value="None" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="VerticalContentAlignment" Value="Stretch" />
+    <Setter Property="FrameworkElement.FocusVisualStyle" Value="{x:Null}" />
+    <Setter Property="UIElement.AllowDrop" Value="true" />
+    <Setter Property="ScrollViewer.PanningMode" Value="VerticalFirst" />
+    <Setter Property="Stylus.IsFlicksEnabled" Value="False" />
+    <Setter Property="controls:TextFieldAssist.DecorationVisibility" Value="Visible" />
+    <Setter Property="controls:TextFieldAssist.IsMonitoring" Value="True" />
+    <Setter Property="Margin" Value="{DynamicResource DefaultMargin}" />
+    <Setter Property="controls:ControlsAssist.CornerRadius" Value="{DynamicResource BoxesCornerRadius}" />
+    <Setter Property="TextBox.TextAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="MinHeight" Value="{DynamicResource Sizes.InputMinHeight}" />
+    <Setter Property="UIElement.SnapsToDevicePixels" Value="True" />
+    <Setter Property="FrameworkElement.ContextMenu">
+      <Setter.Value>
+        <ContextMenu SnapsToDevicePixels="True" DataContext="{Binding Path=PlacementTarget, RelativeSource={RelativeSource Self}}">
+          <MenuItem Command="Cut" Header="{Binding ConverterParameter=Cut, Converter={StaticResource TextBoxContextMenuLocalizationConverter}}">
+            <MenuItem.Icon>
+              <Rectangle Width="16" Height="16" Fill="{DynamicResource BlackBrush}">
+                <UIElement.OpacityMask>
+                  <VisualBrush>
+                    <VisualBrush.Visual>
+                      <Canvas Width="24" Height="24">
+                        <Path Data="M19,3 L13,9 L15,11 L22,4 L22,3 M12,12.5 A0.5,0.5 0 0 1 11.5,12A0.5,0.5 0 0 1 12,11.5A0.5,0.5 0 0 1 12.5,12A0.5,0.5 0 0 1 12,12.5M6,20 A2,2 0 0 1 4,18C4,16.89 4.9,16 6,16 A2,2 0 0 1 8,18C8,19.11 7.1,20 6,20 M6,8 A2,2 0 0 1 4,6C4,4.89 4.9,4 6,4 A2,2 0 0 1 8,6C8,7.11 7.1,8 6,8 M9.64,7.64 C9.87,7.14 10,6.59 10,6 A4,4 0 0 0 6,2A4,4 0 0 0 2,6A4,4 0 0 0 6,10C6.59,10 7.14,9.87 7.64,9.64 L10,12 L7.64,14.36 C7.14,14.13 6.59,14 6,14 A4,4 0 0 0 2,18A4,4 0 0 0 6,22A4,4 0 0 0 10,18C10,17.41 9.87,16.86 9.64,16.36 L12,14 L19,21 L22,21 L22,20 L9.64,7.64" Fill="#FF000000" />
+                      </Canvas>
+                    </VisualBrush.Visual>
+                  </VisualBrush>
+                </UIElement.OpacityMask>
+              </Rectangle>
+            </MenuItem.Icon>
+          </MenuItem>
+          <MenuItem Command="Copy" Header="{Binding ConverterParameter=Copy, Converter={StaticResource TextBoxContextMenuLocalizationConverter}}">
+            <MenuItem.Icon>
+              <Rectangle Width="16" Height="16" Fill="{DynamicResource BlackBrush}">
+                <UIElement.OpacityMask>
+                  <VisualBrush>
+                    <VisualBrush.Visual>
+                      <Canvas Width="24" Height="24">
+                        <Path Data="M19,21 L8,21 L8,7 L19,7 M19,5 L8,5 A2,2 0 0 0 6,7L6,21 A2,2 0 0 0 8,23L19,23 A2,2 0 0 0 21,21L21,7 A2,2 0 0 0 19,5M16,1 L4,1 A2,2 0 0 0 2,3L2,17 L4,17 L4,3 L16,3 L16,1" Fill="#FF000000" />
+                      </Canvas>
+                    </VisualBrush.Visual>
+                  </VisualBrush>
+                </UIElement.OpacityMask>
+              </Rectangle>
+            </MenuItem.Icon>
+          </MenuItem>
+          <MenuItem Command="Paste" Header="{Binding ConverterParameter=Paste, Converter={StaticResource TextBoxContextMenuLocalizationConverter}}">
+            <MenuItem.Icon>
+              <Rectangle Width="16" Height="16" Fill="{DynamicResource BlackBrush}">
+                <UIElement.OpacityMask>
+                  <VisualBrush>
+                    <VisualBrush.Visual>
+                      <Canvas Width="24" Height="24">
+                        <Path Data="M19,20 L5,20 L5,4 L7,4 L7,7 L17,7 L17,4 L19,4 M12,2 A1,1 0 0 1 13,3A1,1 0 0 1 12,4A1,1 0 0 1 11,3A1,1 0 0 1 12,2M19,2 L14.82,2 C14.4,0.84 13.3,0 12,0 C10.7,0 9.6,0.84 9.18,2 L5,2 A2,2 0 0 0 3,4L3,20 A2,2 0 0 0 5,22L19,22 A2,2 0 0 0 21,20L21,4 A2,2 0 0 0 19,2" Fill="#FF000000" />
+                      </Canvas>
+                    </VisualBrush.Visual>
+                  </VisualBrush>
+                </UIElement.OpacityMask>
+              </Rectangle>
+            </MenuItem.Icon>
+          </MenuItem>
+        </ContextMenu>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="{x:Type TextBox}">
+          <controls:ClipBorder x:Name="textFieldBoxBorder" SnapsToDevicePixels="True" CornerRadius="{Binding Path=(controls:ControlsAssist.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+            <Grid>
+              <Grid.RowDefinitions>
+                <RowDefinition Height="*" />
+              </Grid.RowDefinitions>
+              <Border Name="border" Grid.Column="0" Padding="0" Background="{TemplateBinding Control.Background}" BorderBrush="{TemplateBinding Control.BorderBrush}" BorderThickness="{TemplateBinding Control.BorderThickness}" SnapsToDevicePixels="True" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" MinHeight="{TemplateBinding FrameworkElement.MinHeight}" CornerRadius="{Binding Path=(controls:ControlsAssist.CornerRadius), RelativeSource={RelativeSource TemplatedParent}}">
+                <Grid Name="textFieldGrid" Margin="{TemplateBinding Control.Padding}" HorizontalAlignment="{TemplateBinding Control.HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Name="TextColumn" Width="*" />
+                    <ColumnDefinition Name="ButtonColumn" Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                  </Grid.RowDefinitions>
+                  <ScrollViewer Name="PART_ContentHost" Margin="6 4" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" Focusable="false" HorizontalScrollBarVisibility="Hidden" SnapsToDevicePixels="{TemplateBinding UIElement.SnapsToDevicePixels}" UseLayoutRounding="{TemplateBinding FrameworkElement.UseLayoutRounding}" VerticalScrollBarVisibility="Hidden" />
+                  <controls:SmartHint x:Name="Hint" Grid.Column="0" Margin="6 4" VerticalAlignment="{TemplateBinding Control.VerticalContentAlignment}" Padding="{TemplateBinding Control.Padding}" FontSize="{TemplateBinding Control.FontSize}" FloatingOffset="{Binding Path=(controls:HintAssist.FloatingOffset), RelativeSource={RelativeSource TemplatedParent}}" FloatingScale="{Binding Path=(controls:HintAssist.FloatingScale), RelativeSource={RelativeSource TemplatedParent}}" Hint="{Binding Path=(controls:HintAssist.Hint), RelativeSource={RelativeSource TemplatedParent}}" HintOpacity="{Binding Path=(controls:HintAssist.HintOpacity), RelativeSource={RelativeSource TemplatedParent}}" HintProxy="{Binding Converter={x:Static converters:HintProxyFabricConverter.Instance}, RelativeSource={RelativeSource TemplatedParent}}" UseFloating="{Binding Path=(controls:HintAssist.IsFloating), RelativeSource={RelativeSource TemplatedParent}}" />
+                  <Button Name="clearButton" Grid.Column="1" ClipToBounds="True" Style="{DynamicResource ButtonForTextBox}" controls:TextFieldAssist.IsClearTextButtonBehaviorEnabled="{Binding Path=(controls:TextFieldAssist.ClearTextButton), Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" Visibility="{Binding Path=(controls:TextFieldAssist.ClearTextButton), Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <Rectangle Width="10" Height="10" Fill="{Binding Path=Foreground, RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type Button}}}">
+                      <UIElement.OpacityMask>
+                        <VisualBrush>
+                          <VisualBrush.Visual>
+                            <Canvas Width="24" Height="24">
+                              <Path Data="M19,6.41 L17.59,5 L12,10.59 L6.41,5 L5,6.41 L10.59,12 L5,17.59 L6.41,19 L12,13.41 L17.59,19 L19,17.59 L13.41,12 L19,6.41" Fill="#FF000000" />
+                            </Canvas>
+                          </VisualBrush.Visual>
+                        </VisualBrush>
+                      </UIElement.OpacityMask>
+                    </Rectangle>
+                    <FrameworkElement.Resources>
+                      <ResourceDictionary>
+                        <CornerRadius x:Key="ButtonsCornerRadius">0</CornerRadius>
+                      </ResourceDictionary>
+                    </FrameworkElement.Resources>
+                  </Button>
+                </Grid>
+              </Border>
+              <controls:Underline x:Name="Underline" Visibility="{Binding Path=(controls:TextFieldAssist.DecorationVisibility), RelativeSource={RelativeSource TemplatedParent}}" />
+            </Grid>
+          </controls:ClipBorder>
+          <ControlTemplate.Triggers>
+            <MultiTrigger>
+              <MultiTrigger.Conditions>
+                <Condition Property="controls:HintAssist.IsFloating" Value="True" />
+                <Condition Property="UIElement.IsKeyboardFocused" Value="True" />
+              </MultiTrigger.Conditions>
+              <Setter TargetName="Hint" Value="{DynamicResource AccentColorBrush}" Property="Foreground" />
+              <Setter TargetName="Hint" Property="controls:SmartHint.HintOpacity" Value="1" />
+            </MultiTrigger>
+            <Trigger Property="controls:HintAssist.IsFloating" Value="True">
+              <Setter TargetName="border" Property="Margin" Value="0 14 0 0" />
+            </Trigger>
+            <Trigger Property="IsEnabled" Value="False">
+              <Setter TargetName="textFieldBoxBorder" Value="{DynamicResource DisableOpacity}" Property="UIElement.Opacity" />
+            </Trigger>
+            <Trigger Property="UIElement.IsMouseOver" Value="true">
+              <Setter Value="{DynamicResource AccentColorBrush}" Property="BorderBrush" />
+              <Setter TargetName="clearButton" Value="{DynamicResource AccentColorBrush}" Property="Foreground" />
+            </Trigger>
+            <Trigger Property="UIElement.IsKeyboardFocused" Value="true">
+              <Setter TargetName="Underline" Property="controls:Underline.IsActive" Value="True" />
+              <Setter TargetName="Underline" Property="Margin" Value="{Binding Path=(controls:ControlsAssist.CornerRadius), RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource BottomCornerRadiusToZeroConverter}}" />
+            </Trigger>
+            <Trigger Property="Validation.HasError" Value="true">
+              <Setter Value="{DynamicResource ControlsValidationBrush}" Property="BorderBrush" />
+              <Setter TargetName="Underline" Value="{DynamicResource ControlsValidationBrush}" Property="Background" />
+              <Setter TargetName="PART_ContentHost" Property="Margin" Value="6 4 21 4" />
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Validation.ErrorTemplate" Value="{DynamicResource ValidationErrorTemplate}" />
+    <Style.Triggers>
+      <MultiTrigger>
+        <MultiTrigger.Conditions>
+          <Condition Property="TextBoxBase.IsInactiveSelectionHighlightEnabled" Value="true" />
+          <Condition Property="TextBoxBase.IsSelectionActive" Value="false" />
+        </MultiTrigger.Conditions>
+        <Setter Property="TextBoxBase.SelectionBrush" Value="{DynamicResource {x:Static SystemColors.InactiveSelectionHighlightBrushKey}}" />
+      </MultiTrigger>
+    </Style.Triggers>
+  </Style>
+  <Style x:Key="BorderlessTextBox" BasedOn="{StaticResource TextBox}" TargetType="{x:Type TextBox}">
+    <Setter Property="BorderThickness" Value="0 0 0 1" />
+    <Setter Property="Background" Value="#00FFFFFF" />
+    <Setter Property="BorderBrush" Value="{DynamicResource AccentColorBrush}" />
+    <Setter Property="controls:ControlsAssist.CornerRadius" Value="0" />
+  </Style>
+</ResourceDictionary>
