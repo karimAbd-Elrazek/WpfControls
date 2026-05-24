@@ -193,6 +193,7 @@
         <Setter Property="Margin" Value="0" />
         <Setter Property="controls:ThemedWindow.ResizeBorderThickness" Value="0" />
       </Trigger>
+      
     </Style.Triggers>
   </Style>
 </ResourceDictionary>
